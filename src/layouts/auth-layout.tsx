@@ -6,7 +6,7 @@ import { useTheme } from "@/hooks/use-theme";
 
 const POINTS = [
   { icon: Users, title: "Customers and KYC", text: "Review identity checks and manage every customer account." },
-  { icon: Activity, title: "Money in motion", text: "Follow deposits, payouts and webhooks as they happen." },
+  { icon: Activity, title: "Money in motion", text: "Follow investments, payouts and webhooks as they happen." },
   { icon: ShieldCheck, title: "Accountable by design", text: "Role-based access and an audit trail for every change." },
 ];
 
