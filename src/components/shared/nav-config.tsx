@@ -57,7 +57,7 @@ export const useNavGroups = (): NavGroup[] => {
       items: [
         { id: "2", title: "Customers", path: "/customers", icon: Users },
         { id: "16", title: "KYC", path: "/kyc", icon: BadgeCheck },
-        { id: "9", title: "Public Staff Upload", path: "/employeeInfo", icon: DatabaseZap },
+        { id: "9", title: "Payroll Data Refresh", path: "/employeeInfo", icon: DatabaseZap },
         { id: "3", title: "Manage Admins", path: "/manageAdmins", icon: ShieldCheck },
         { id: "24", title: "Waitlist", path: "/waitlist", icon: ClipboardList },
       ],
@@ -80,7 +80,7 @@ export const useNavGroups = (): NavGroup[] => {
         { id: "7", title: "Public Sector Credit Entry", path: "/creditEntry", icon: Building2 },
         { id: "23", title: "Salary Invest", path: "/payrollPlans", icon: ListChecks },
         { id: "21", title: "Withdrawal Payouts", path: "/withdrawalPayouts", icon: HandCoins },
-        { id: "20", title: "Deposit Fees", path: "/depositFees", icon: BadgePercent },
+        { id: "20", title: "Investment Fees", path: "/depositFees", icon: BadgePercent },
         { id: "19", title: "Auto-invest", path: "/autoSave", icon: PiggyBank },
       ],
     },

@@ -16,7 +16,7 @@ const Tile = ({ label, value, note, strong }: { label: string; value: string; no
 
 /** The report as a CSV the finance team can open in a spreadsheet: one row a day, then the total. */
 const toCsv = (report: DepositFeeReport) => {
-  const head = ["Date", "Deposits", "Credited", "Flutterwave fee", "Paid by customer on top", "Taken from customer credit", "Borne by Vesture"];
+  const head = ["Date", "Investments", "Credited", "Flutterwave fee", "Paid by customer on top", "Taken from customer credit", "Borne by Vesture"];
   const line = (label: string, r: DepositFeeDay | DepositFeeReport["total"]) =>
     [label, r.deposits, r.credited, r.flutterwaveFee, r.paidByCustomerOnTop, r.chargedToCustomer, r.borneByVesture].join(",");
   return [head.join(","), ...report.days.map((d) => line(d.date, d)), line("Total", report.total)].join("\n");
@@ -26,7 +26,7 @@ const download = (report: DepositFeeReport) => {
   const url = URL.createObjectURL(new Blob([toCsv(report)], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url;
-  a.download = `deposit-fees-${report.from}-to-${report.to}.csv`;
+  a.download = `investment-fees-${report.from}-to-${report.to}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 };
@@ -38,7 +38,7 @@ const DepositFees = () => {
 
   const columns: ColumnDef<DepositFeeDay>[] = [
     { header: "Date", accessorKey: "date", cell: ({ row }) => <span className="text-xs whitespace-nowrap">{day(row.original.date)}</span> },
-    { header: "Deposits", accessorKey: "deposits", cell: ({ row }) => <span className="text-xs">{row.original.deposits}</span> },
+    { header: "Investments", accessorKey: "deposits", cell: ({ row }) => <span className="text-xs">{row.original.deposits}</span> },
     { header: "Credited", accessorKey: "credited", cell: ({ row }) => <span className="text-xs">{naira(row.original.credited)}</span> },
     { header: "Flutterwave fee", accessorKey: "flutterwaveFee", cell: ({ row }) => <span className="text-xs">{naira(row.original.flutterwaveFee)}</span> },
     {
@@ -65,9 +65,9 @@ const DepositFees = () => {
       <article className="mt-6 min-h-screen">
         <div className="bg-white rounded-md pb-4">
           <div className="px-4 pt-6">
-            <h1 className="text-lg font-bold">Deposit fees</h1>
+            <h1 className="text-lg font-bold">Investment fees</h1>
             <p className="mt-1 text-xs text-gray-600">
-              What Flutterwave charged on deposits that came through it, and how much of that Vesture paid. Deposits received before fees were recorded are not
+              What Flutterwave charged on investments that came through it, and how much of that Vesture paid. Investments received before fees were recorded are not
               counted. The settlement Flutterwave pays Vesture for a period is the credited amount less what Vesture bore and less what was taken from customers.
             </p>
           </div>
@@ -99,9 +99,9 @@ const DepositFees = () => {
 
           {total && (
             <div className="grid gap-3 px-4 pt-4 sm:grid-cols-2 lg:grid-cols-3">
-              <Tile label="Deposits" value={String(total.deposits)} note="Flutterwave deposits credited in this period." />
+              <Tile label="Investments" value={String(total.deposits)} note="Flutterwave investments credited in this period." />
               <Tile label="Credited" value={naira(total.credited)} note="What customers' wallets and plans were credited." />
-              <Tile label="Flutterwave fees" value={naira(total.flutterwaveFee)} note="Flutterwave's whole fee on those deposits." />
+              <Tile label="Flutterwave fees" value={naira(total.flutterwaveFee)} note="Flutterwave's whole fee on those investments." />
               <Tile
                 label="Paid by customers on top"
                 value={naira(total.paidByCustomerOnTop)}
