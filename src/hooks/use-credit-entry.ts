@@ -55,6 +55,8 @@ const useCreditEntry = () => {
 
   const [startDate, setStartDate] = useState<string>("");
   const [endDate, setEndDate] = useState<string>("");
+  const [investmentType, setInvestmentType] = useState<string>("");
+  const [entryStatus, setEntryStatus] = useState<string>("");
 
   const handleStartDateChange = (e: ChangeEvent<HTMLInputElement>) => {
     setStartDate(e.target.value);
@@ -193,13 +195,18 @@ const useCreditEntry = () => {
       searchTerm,
       startDate,
       endDate,
+      investmentType,
+      entryStatus,
     ],
     queryFn: async () => {
-      const response = await creditEntryService.getCreditEntries({
+      const response = await creditEntryService.filterCreditEntries({
         pageSize,
         currentPage,
-        searchTerm,
-        dateRange: { startDate, endDate },
+        keyword: searchTerm,
+        investmentType,
+        status: entryStatus,
+        startDate,
+        endDate,
       });
       console.log(response);
       setTotalPages(response.data?.totalPages);
@@ -225,6 +232,10 @@ const useCreditEntry = () => {
     endDate,
     setStartDate,
     setEndDate,
+    investmentType,
+    setInvestmentType,
+    entryStatus,
+    setEntryStatus,
     handleEndDateChange,
     handleStartDateChange,
     errors,

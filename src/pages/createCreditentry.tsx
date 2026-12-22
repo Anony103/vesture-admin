@@ -66,7 +66,7 @@ const CreateCredit = () => {
             </p>
             <p>
               A credit goes to the customer&apos;s oldest open plan of that type. It is refused if it would take a Target Lock or Smart Lock past its amount,
-              or a purchase past what is owed. A plan is activated at the bank once it holds ₦50,000 (a purchase starts once its initial payment is in).
+              or a purchase past what is owed. A plan is activated once it holds ₦50,000 (a purchase starts once its initial payment is in).
               Use <span className="font-semibold">Salary Invest</span> to see who to deduct and download the expected amounts.
             </p>
           </div>
