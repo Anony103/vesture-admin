@@ -178,6 +178,8 @@ export interface Savings {
   processedBy: string;
   userId: string;
   bvn: string | null;
+  /** The customer's staff number (IPPIS). */
+  staffId?: string | null;
 }
 
 export type EmployeeRecord = {

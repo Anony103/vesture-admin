@@ -62,6 +62,32 @@ export class CreditEntryService extends GeneralAdminService {
   //   return response?.data;
   // }
 
+  /** Credit entries by any mix of investment type, status, date range and keyword (name, BVN or staff ID). */
+  async filterCreditEntries(options: {
+    pageSize: number;
+    currentPage: number;
+    keyword?: string;
+    investmentType?: string;
+    status?: string;
+    startDate?: string;
+    endDate?: string;
+  }) {
+    const { pageSize, currentPage, keyword, investmentType, status, startDate, endDate } = options;
+    const response = await axios.get(`${baseUrl}api/savings/admin/credit-entry/list/filter`, {
+      params: {
+        page: currentPage,
+        size: pageSize,
+        keyword: keyword || undefined,
+        investmentType: investmentType || undefined,
+        status: status || undefined,
+        startDate: startDate || undefined,
+        endDate: endDate || undefined,
+      },
+      headers: { Authorization: `Bearer ${this._token}` },
+    });
+    return response?.data;
+  }
+
   async getCreditEntries(
   options?: {
     pageSize?: number;
